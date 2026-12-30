@@ -150,7 +150,7 @@ class ClipSyncService : Service(), NsdHelper.NsdCallback, TcpClient.TcpCallback 
      * Called when a complete clipboard text is received from the Mac daemon.
      *
      * Two things happen:
-     * 1. Set the Android clipboard (via transparent activity trick)
+     * 1. Set the Android clipboard (through ClipboardHelper)
      * 2. Save to Room database for history
      */
     override fun onTextReceived(text: String) {
