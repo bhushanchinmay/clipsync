@@ -118,4 +118,4 @@ See [PROTOCOL.md](PROTOCOL.md) for the full wire protocol specification.
 
 ## License
 
-MIT
+[MIT](LICENSE)

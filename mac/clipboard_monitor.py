@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 # The UTI for plain UTF-8 text on macOS pasteboard
 _UTF8_PLAIN_TEXT = "public.utf8-plain-text"
 
-# Polling interval in seconds (500ms as specified)
+# macOS has no clipboard change event, so check this often (seconds).
 _POLL_INTERVAL_S = 0.5
 
 

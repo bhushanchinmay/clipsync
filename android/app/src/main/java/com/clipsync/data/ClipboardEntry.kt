@@ -12,11 +12,8 @@ import androidx.room.PrimaryKey
  *
  * DESIGN DECISIONS:
  * - We store both 'preview' (first 500 chars) and 'fullText' separately.
- *   The preview is loaded in list queries to avoid loading potentially huge
- *   texts (20M+ chars) into memory just to show a list.
- * - 'charCount' is stored rather than computed because text.length on a
- *   20M char string is O(1) in Kotlin, but we want it available without
- *   loading fullText from the database.
+ *   List queries load the preview, so showing the list does not load every full text.
+ * - 'charCount' is stored so the list can show it without loading fullText.
  * - 'timestamp' is stored as Long (Unix millis) for easy sorting and comparison.
  *   Room doesn't have a native Date type, and Long is more efficient.
  */
@@ -37,8 +34,7 @@ data class ClipboardEntry(
     val preview: String,
 
     /**
-     * The complete clipboard text, potentially millions of characters.
-     * SQLite's TEXT type has no practical size limit (up to 2^31 bytes).
+     * The complete clipboard text, up to ClipboardHelper.MAX_TEXT_BYTES.
      * This field is only loaded when the user taps an entry to copy it.
      */
     val fullText: String,
